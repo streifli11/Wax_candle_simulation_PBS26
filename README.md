@@ -1,3 +1,3 @@
 # Wax_candle_simulation_PBS26
-Phyiscal Based Simulation Group D Project ETH 2026 /n
-How to start simulation: pyhton view.py --scene candle
+Phyiscal Based Simulation Group D Project ETH 2026   
+How to start simulation: python view.py --scene candle
