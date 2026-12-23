@@ -1,0 +1,24 @@
+# Runtime
+numpy>=2.0
+scipy>=1.11
+scikit-image>=0.22      # marching cubes for the surface view
+
+# Rendering
+# moderngl and pyglet are used by view.py (interactive viewer).
+# matplotlib is used by main.py --snapshot (headless PNG).
+moderngl>=5.8
+pyglet>=2.0
+matplotlib>=3.8
+
+# Video export (view.py --record): ffmpeg binary, bundled by this package
+imageio-ffmpeg>=0.4
+
+# Faster physics and surface (optional): --backend taichi or taichi-gpu. Needs Python 3.12 or older.
+#   pip install taichi
+
+# Testing (optional: tests also run without pytest via tests/run_tests.py)
+pytest>=8.0
+
+# Optional GPU acceleration (NVIDIA only). Install the build that matches your CUDA version, e.g.
+#   pip install cupy-cuda12x
+# The code uses it automatically when a CUDA device works; WAX_BACKEND=numpy forces the CPU.

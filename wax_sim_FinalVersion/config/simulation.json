@@ -1,0 +1,131 @@
+{
+  "_comment": "Numerical and scene parameters. SI units. See README for meaning.",
+  "particle_spacing_m": 0.0100,
+  "smoothing_length_factor": 2.0,
+  "sound_speed_m_s": 15.0, 
+  "cfl": 0.25,
+  "max_dt_s": 0.0005,
+  "max_speed_m_s": 10.0,
+  "artificial_viscosity_alpha": 0.1,
+  "dynamic_viscosity_pa_s": 2.0,
+  "surface_tension_n_m": 0.03,
+  "cohesion_factor": 10.0,
+  "_cohesion_note": "Cohesion factor 10: effective cohesion is about 10x the nominal surface tension, calibrated so a 6x6x6 liquid cube rounds in about 1 s (capillary time). See VALIDATION.md.",
+  "_viscosity_note": "Effective viscosity for visible thick flow at 1 cm spacing. Real molten paraffin is about 0.005 Pa\u00b7s, too low to show at this resolution. See README.",
+  "frame_dt_s": 0.016667,
+  "gravity_m_s2": [
+    0.0,
+    -9.81,
+    0.0
+  ],
+  "domain_min_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "domain_max_m": [
+    0.3,
+    0.3,
+    0.3
+  ],
+  "wall_restitution": 0.0,
+  "wall_friction": 0.3,
+  "demo_block_origin_m": [
+    0.1,
+    0.15,
+    0.1
+  ],
+  "demo_block_counts": [
+    10,
+    10,
+    10
+  ],
+  "obstacle_sphere": {
+    "enabled": true,
+    "center_m": [
+      0.15,
+      0.06,
+      0.15
+    ],
+    "radius_m": 0.04,
+    "restitution": 0.0,
+    "friction": 0.3
+  },
+  "candle": {
+    "_comment": "Milestone 3 candle scene. Conductivity is scaled up as a documented numerical approximation.",
+    "centre_xz_m": [
+      0.15,
+      0.15
+    ],
+    "centres_xz_m": [
+      [0.105, 0.15],
+      [0.195, 0.15]
+    ],
+    "_centres_note": "Two candles side by side with a 2 cm gap (centres 9 cm apart, radius 3.5 cm). Each has its own heat source; the melt pools run together on the floor. Remove this key for the original single candle at centre_xz_m.",
+    "heights_m": [0.115, 0.100],
+    "_heights_note": "Height of each candle (same order as centres_xz_m): red 1.5 cm taller than blue. The heat source keeps its depth below each candle's top. Remove for equal heights (height_m).",
+    "colours_rgb": [
+      [0.85, 0.12, 0.10],
+      [0.12, 0.30, 0.90]
+    ],
+    "_colours_note": "Dye colour of each candle (same order as centres_xz_m): red left, blue right. Liquid wax mixes colour with neighbouring liquid at dye_mixing_rate_per_s (1/s); 0 disables mixing, remove colours_rgb for plain cream wax.",
+    "dye_mixing_rate_per_s": 5.0,
+    "radius_m": 0.035,
+    "height_m": 0.1,
+    "base_y_m": 0.006,
+    "_base_note": "Candles stand on the plate bottom (plate.floor_thickness_m).",
+    "initial_temperature_c": 20.0,
+    "conductivity_scale": 100.0,
+    "solid_viscosity_pa_s": 100.0,
+    "liquid_viscosity_at_melt_pa_s": 2.0,
+    "viscosity_temp_coeff_per_k": 0.05,
+    "bond_radius_factor": 1.5,
+    "bond_stiffness_n_m": 300.0,
+    "bond_damping_n_s_m": 0.05,
+    "heat_source": {
+      "center_m": [
+        0.15,
+        0.106,
+        0.15
+      ],
+      "sigma_m": 0.02,
+      "_wander_note": "The heat source drifts smoothly by up to wander_amplitude_m around its home position, with a time scale of about wander_period_s, so the candle does not melt evenly on all sides. Each candle wanders independently. wander_seed null = different every run, an integer = repeatable. Amplitude 0 = fixed source.",
+      "wander_amplitude_m": 0.012,
+      "wander_period_s": 4.0,
+      "wander_seed": null,
+      "power_w": 300.0,
+      "off_after_s": null
+    },
+    "environment": {
+      "_comment": "Heat loss to surroundings. Natural convection about 10 W/m2K; cold floor high.",
+      "ambient_c": 20.0,
+      "h_ambient_w_m2k": 10.0,
+      "floor_c": 20.0,
+      "h_floor_w_m2k": 500.0,
+      "exposed_neighbour_threshold": 24
+    },
+    "plate": {
+      "_comment": "Round plate on the wooden table (table surface is y = 0). The candles stand in it; the rim keeps the melted wax in.",
+      "enabled": true,
+      "centre_xz_m": [0.15, 0.15],
+      "inner_radius_m": 0.125,
+      "rim_width_m": 0.008,
+      "floor_thickness_m": 0.006,
+      "rim_height_m": 0.018,
+      "restitution": 0.0,
+      "friction": 0.3
+    },
+    "obstacle_sphere": {
+      "_comment": "Sphere on the floor beside the candle. The melt pool flows around it. Off: the candles now stand in a plate.",
+      "enabled": false,
+      "center_m": [
+        0.15,
+        0.025,
+        0.235
+      ],
+      "radius_m": 0.025,
+      "restitution": 0.0,
+      "friction": 0.3
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_comment": "Wax material parameters. Values are approximate literature values for paraffin wax used only by the unit tests and by the falling-block scene; the candle scene reads its own values from simulation.json.",
+  "wax": {
+    "solid_density_kg_m3": 920.0,
+    "liquid_density_kg_m3": 800.0,
+    "melting_temperature_c": 58.0,
+    "solid_specific_heat_j_kg_k": 2200.0,
+    "liquid_specific_heat_j_kg_k": 2400.0,
+    "latent_heat_fusion_j_kg": 180000.0,
+    "solid_thermal_conductivity_w_m_k": 0.24,
+    "liquid_thermal_conductivity_w_m_k": 0.20,
+    "liquid_viscosity_pa_s_at_melting_point": 0.005,
+    "surface_tension_n_m": 0.03
+  }
+}
